@@ -1,0 +1,87 @@
+{
+  "identity": {
+    "archetype": "The Performance Pro (Tactical Minimalism)",
+    "description": "A precise, surgical tool for technical migration. High contrast, data-dense, and authoritative. Avoids decorative fluff in favor of clarity and speed.",
+    "emotional_tone": "Reliable, Efficient, Surgical, Secure",
+    "visual_mood": "Swiss Style meets Developer Tools. Stark white backgrounds, deep obsidian contrasts, and monospaced accents."
+  },
+  "typography": {
+    "headings": {
+      "font_family": "Chivo, sans-serif",
+      "weights": ["700", "900"],
+      "tracking": "tight",
+      "usage": "Use for all page titles and section headers. Should feel industrial and strong."
+    },
+    "body": {
+      "font_family": "Manrope, sans-serif",
+      "weights": ["400", "500"],
+      "tracking": "normal",
+      "usage": "General UI text. Highly legible at small sizes."
+    },
+    "code": {
+      "font_family": "JetBrains Mono, monospace",
+      "weights": ["400", "700"],
+      "usage": "CRITICAL for the conversion diff view, template previews, and log outputs."
+    }
+  },
+  "colors": {
+    "palette": {
+      "background": "#F8F9FC",
+      "surface": "#FFFFFF",
+      "foreground": "#0F172A",
+      "primary": "#18181B",
+      "primary_foreground": "#FFFFFF",
+      "adobe_accent": "#E31C2D",
+      "braze_accent": "#FF4D4D",
+      "success": "#10B981",
+      "warning": "#F59E0B",
+      "error": "#EF4444",
+      "border": "#E2E8F0"
+    },
+    "diff_viewer": {
+      "bg_dark": "#0F1115",
+      "text_light": "#E5E7EB",
+      "add_bg": "rgba(16, 185, 129, 0.15)",
+      "add_text": "#34D399",
+      "remove_bg": "rgba(239, 68, 68, 0.15)",
+      "remove_text": "#F87171",
+      "gutter_bg": "#18181B"
+    }
+  },
+  "layout_strategies": {
+    "dashboard": "Bento Grid (Mode A). Use 'grid-cols-1 md:grid-cols-3 lg:grid-cols-4'. Mix summary cards (span-1) with wide activity charts (span-2 or span-3).",
+    "conversion_view": "Monaco-Style Split Pane. Left panel: Adobe Source (Read-only). Right panel: Braze Output (Editable). Center: Draggable resize handle. Dark mode ONLY for this section.",
+    "navigation": "Collapsible Sidebar. 240px width expanded, 64px collapsed. High contrast icons.",
+    "spacing": "Generous. Use 'p-8' for main page containers. 'gap-6' for grids."
+  },
+  "visual_enhancers": {
+    "tracing_beam": "Use a moving gradient border effect on the 'Active Conversion' card to show processing status.",
+    "glassmorphism": "Use 'backdrop-blur-xl bg-white/80' for sticky headers. Add a 1px 'border-b border-gray-200/50' for separation.",
+    "terminal_aesthetics": "For the migration logs, use a retro-terminal look: Black background, green monospace text, scanline overlay opacity 0.05."
+  },
+  "components": {
+    "buttons": "Sharp corners or small radius (rounded-md). Primary buttons should be Deep Zinc (#18181B). Hover states must lift slightly (-translate-y-0.5).",
+    "cards": "Flat, 1px border (#E2E8F0). No shadow by default. Hover: 'shadow-lg border-gray-300 transition-all duration-300'.",
+    "inputs": "Shadcn defaults, but customized with 'h-10' or 'h-12' for better touch targets. Focus rings should be Zinc-400.",
+    "tables": "Dense. 'text-sm'. Row borders only. Zebra striping optional (bg-gray-50/50).",
+    "toasts": "Use Sonner. Position: Bottom-Right."
+  },
+  "icons": {
+    "library": "Phosphor Icons (@phosphor-icons/react)",
+    "style": "Regular or Duotone",
+    "usage": "Use 'CloudArrowUp' for Upload, 'ArrowsLeftRight' for Convert, 'Code' for Template, 'ChartBar' for Dashboard."
+  },
+  "image_urls": {
+    "adobe_logo": "https://images.unsplash.com/photo-1696041760165-ce4e2894b4c8?crop=entropy&cs=srgb&fm=jpg&q=85",
+    "react_logo": "https://images.pexels.com/photos/11035471/pexels-photo-11035471.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "technology_generic": "https://images.unsplash.com/photo-1649180556628-9ba704115795?crop=entropy&cs=srgb&fm=jpg&q=85"
+  },
+  "universal_guidelines": [
+    "Do NOT use gradients for backgrounds. Use solid colors or subtle noise textures.",
+    "Do NOT use rounded-full buttons unless it's a pill tag. Use rounded-md for actions.",
+    "Always add 'data-testid' to interactive elements.",
+    "Use 'AnimatePresence' from framer-motion for all list items (templates, logs) entering/leaving.",
+    "Dark Mode is MANDATORY for the Code/Diff view section to reduce eye strain, even if the rest of the app is Light Mode."
+  ],
+  "instructions_to_main_agent": "1. Install @phosphor-icons/react. 2. Create a 'DiffViewer' component using the specified colors. 3. Use the 'Bento Grid' layout for the dashboard stats. 4. Implement the 'Tracing Beam' effect for the active migration card."
+}
