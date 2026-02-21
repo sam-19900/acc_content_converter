@@ -173,6 +173,41 @@ const Configuration = () => {
             </div>
           </div>
 
+          <div className="config-section">
+            <h2 className="section-title">Email Notifications</h2>
+            <p className="section-description">Configure email alerts for batch job completion</p>
+
+            <div className="form-group">
+              <label className="form-label" htmlFor="notification_email">Notification Email</label>
+              <input
+                id="notification_email"
+                name="notification_email"
+                type="email"
+                className="form-input"
+                placeholder="your-email@company.com"
+                value={config.notification_email}
+                onChange={handleChange}
+                data-testid="notification-email-input"
+              />
+              <p className="form-hint">Receive emails when batch jobs complete or fail</p>
+            </div>
+
+            <div className="form-group">
+              <label className="form-label" htmlFor="resend_api_key">Resend API Key</label>
+              <input
+                id="resend_api_key"
+                name="resend_api_key"
+                type="password"
+                className="form-input"
+                placeholder="re_xxxxxxxxxxxxxxxx"
+                value={config.resend_api_key}
+                onChange={handleChange}
+                data-testid="resend-api-key-input"
+              />
+              <p className="form-hint">Get your API key from <a href="https://resend.com/api-keys" target="_blank" rel="noopener noreferrer" style={{color: '#3B82F6'}}>resend.com/api-keys</a></p>
+            </div>
+          </div>
+
           <div className="form-actions">
             <button
               type="submit"
