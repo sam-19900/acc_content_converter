@@ -6,7 +6,8 @@ import {
   CloudArrowUp, 
   GearSix,
   List,
-  ArrowsLeftRight
+  ArrowsLeftRight,
+  CalendarCheck
 } from '@phosphor-icons/react';
 import './Sidebar.css';
 
@@ -18,6 +19,7 @@ const Sidebar = () => {
     { path: '/dashboard', label: 'Dashboard', icon: ChartBar },
     { path: '/templates', label: 'Templates', icon: Code },
     { path: '/conversion', label: 'Conversion', icon: ArrowsLeftRight },
+    { path: '/batch-jobs', label: 'Batch Jobs', icon: CalendarCheck },
     { path: '/config', label: 'Configuration', icon: GearSix },
   ];
 
