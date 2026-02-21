@@ -6,11 +6,13 @@ from pymongo import MongoClient
 from bson import ObjectId
 import os
 from converter import ACCToLiquidConverter
+from email_service import EmailNotificationService
 
 class BatchJobScheduler:
     def __init__(self, mongo_url, db_name):
         self.scheduler = BackgroundScheduler()
         self.converter = ACCToLiquidConverter()
+        self.email_service = EmailNotificationService()
         
         # MongoDB connection
         client = MongoClient(mongo_url)
@@ -18,6 +20,7 @@ class BatchJobScheduler:
         self.jobs_collection = db['batch_jobs']
         self.templates_collection = db['templates']
         self.migrations_collection = db['migrations']
+        self.configs_collection = db['configs']
         
     def start(self):
         """Start the scheduler"""
