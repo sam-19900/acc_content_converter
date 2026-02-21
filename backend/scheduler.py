@@ -241,6 +241,10 @@ class BatchJobScheduler:
                     }
                 }
             )
+            
+            # Send failure notification
+            self._send_notification(job_id, 'failed')
+            
             print(f"Batch job {job_id} failed: {str(e)}")
     
     def cancel_job(self, job_id):
