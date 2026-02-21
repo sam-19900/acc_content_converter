@@ -271,3 +271,25 @@ class BatchJobScheduler:
             .sort('created_at', -1)
             .limit(limit)
         )
+    
+    def _send_notification(self, job_id, status):
+        """Send email notification for job completion"""
+        try:
+            # Get job details
+            job = self.jobs_collection.find_one({'id': job_id})
+            if not job:
+                return
+            
+            # Get notification email from config
+            config = self.configs_collection.find_one({'type': 'api_config'})
+            notification_email = config.get('notification_email') if config else None
+            
+            if not notification_email:
+                print(f"No notification email configured for job {job_id}")
+                return
+            
+            # Send email
+            self.email_service.send_job_completion_email(job, notification_email)
+            
+        except Exception as e:
+            print(f"Error sending notification for job {job_id}: {str(e)}")
