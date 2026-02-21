@@ -224,6 +224,9 @@ class BatchJobScheduler:
                 }
             )
             
+            # Send email notification
+            self._send_notification(job_id, 'completed')
+            
             print(f"Batch job {job_id} completed: {completed} success, {failed} failed")
             
         except Exception as e:
