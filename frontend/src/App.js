@@ -5,6 +5,7 @@ import Dashboard from './pages/Dashboard';
 import Configuration from './pages/Configuration';
 import Templates from './pages/Templates';
 import Conversion from './pages/Conversion';
+import BatchJobs from './pages/BatchJobs';
 import { Toaster } from './components/ui/sonner';
 import './App.css';
 
@@ -21,6 +22,7 @@ function App() {
             <Route path="/templates" element={<Templates />} />
             <Route path="/conversion/:id" element={<Conversion />} />
             <Route path="/conversion" element={<Conversion />} />
+            <Route path="/batch-jobs" element={<BatchJobs />} />
           </Routes>
         </main>
         <Toaster position="bottom-right" />
