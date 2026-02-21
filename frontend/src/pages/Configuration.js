@@ -9,7 +9,9 @@ const Configuration = () => {
     acc_client_id: '',
     acc_client_secret: '',
     braze_api_key: '',
-    braze_rest_endpoint: ''
+    braze_rest_endpoint: '',
+    notification_email: '',
+    resend_api_key: ''
   });
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
