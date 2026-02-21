@@ -334,6 +334,44 @@ async def get_stats():
         "total_migrations": total_migrations
     }
 
+# Batch Job Endpoints
+@app.post("/api/batch-jobs")
+async def create_batch_job(request: BatchJobRequest):
+    """Create a new batch conversion job"""
+    try:
+        job_data = request.dict()
+        job_id = batch_scheduler.create_batch_job(job_data)
+        
+        return {
+            "message": "Batch job created successfully",
+            "job_id": job_id,
+            "status": "scheduled"
+        }
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+@app.get("/api/batch-jobs")
+async def list_batch_jobs():
+    """List all batch jobs"""
+    jobs = batch_scheduler.list_jobs()
+    return {"jobs": jobs, "count": len(jobs)}
+
+@app.get("/api/batch-jobs/{job_id}")
+async def get_batch_job(job_id: str):
+    """Get status of a specific batch job"""
+    job = batch_scheduler.get_job_status(job_id)
+    if not job:
+        raise HTTPException(status_code=404, detail="Job not found")
+    return job
+
+@app.delete("/api/batch-jobs/{job_id}")
+async def cancel_batch_job(job_id: str):
+    """Cancel a scheduled batch job"""
+    success = batch_scheduler.cancel_job(job_id)
+    if not success:
+        raise HTTPException(status_code=400, detail="Failed to cancel job")
+    return {"message": "Job cancelled successfully"}
+
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run(app, host="0.0.0.0", port=8001)
