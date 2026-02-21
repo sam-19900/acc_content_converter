@@ -72,6 +72,14 @@ class UploadRequest(BaseModel):
 class BulkConvertRequest(BaseModel):
     template_ids: List[str]
 
+class BatchJobRequest(BaseModel):
+    name: str
+    template_ids: List[str]
+    schedule_type: str = "immediate"  # immediate, scheduled, recurring
+    schedule_time: Optional[datetime] = None
+    cron_expression: Optional[str] = None
+    auto_upload: bool = False
+
 # API Routes
 @app.get("/api/health")
 async def health_check():
