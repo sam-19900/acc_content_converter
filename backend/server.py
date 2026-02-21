@@ -62,6 +62,8 @@ class Config(BaseModel):
     acc_client_secret: Optional[str] = ""
     braze_api_key: Optional[str] = ""
     braze_rest_endpoint: Optional[str] = ""
+    notification_email: Optional[str] = ""
+    resend_api_key: Optional[str] = ""
 
 class ConvertRequest(BaseModel):
     template_id: str
