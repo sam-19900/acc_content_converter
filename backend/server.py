@@ -7,6 +7,7 @@ from pymongo import MongoClient
 from bson import ObjectId
 import os
 from converter import ACCToLiquidConverter, create_sample_acc_templates
+from scheduler import BatchJobScheduler
 
 app = FastAPI()
 
@@ -31,8 +32,18 @@ templates_collection = db['templates']
 configs_collection = db['configs']
 migrations_collection = db['migrations']
 
-# Initialize converter
+# Initialize converter and scheduler
 converter = ACCToLiquidConverter()
+batch_scheduler = BatchJobScheduler(MONGO_URL, DB_NAME)
+
+# Start scheduler on app startup
+@app.on_event("startup")
+async def startup_event():
+    batch_scheduler.start()
+
+@app.on_event("shutdown")
+async def shutdown_event():
+    batch_scheduler.shutdown()
 
 # Pydantic models
 class Template(BaseModel):
