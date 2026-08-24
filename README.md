@@ -216,10 +216,4 @@ For production deployment:
 
 ## 📄 License
 
-Built with Emergent AI Platform
-
----
-
-**Demo URL**: https://scriptlet-bridge.preview.emergentagent.com/
-
 For questions or support, refer to the inline documentation in the codebase.

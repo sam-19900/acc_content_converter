@@ -123,7 +123,7 @@ class EmailNotificationService:
                     <p style="color: #64748b;">All converted templates are now available in your dashboard.</p>
                     
                     <center>
-                        <a href="https://scriptlet-bridge.preview.emergentagent.com/batch-jobs" class="button">View Job Details</a>
+                        <a href="/batch-jobs" class="button">View Job Details</a>
                     </center>
                 </div>
                 <div class="footer">
@@ -195,7 +195,7 @@ class EmailNotificationService:
                     <p style="color: #64748b;">Please check the error message and try again. Contact support if the issue persists.</p>
                     
                     <center>
-                        <a href="https://scriptlet-bridge.preview.emergentagent.com/batch-jobs" class="button">View Job Details</a>
+                        <a href="/batch-jobs" class="button">View Job Details</a>
                     </center>
                 </div>
                 <div class="footer">
